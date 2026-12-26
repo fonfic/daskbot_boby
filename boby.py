@@ -3091,7 +3091,7 @@ class Uygulama:
         self.telefon = Telefon(self)
 
     def basla(self):
-        if BEYIN_DOSYASI.exists() or not OPUS_DOSYASI.exists():
+        if BEYIN_DOSYASI.exists():
             self.degis(beyin="claude", claude_hal="bilinmiyor" if claude_bul() else "kurulu_degil")
             self.arkada(yerel_beyni_bosalt)
         self.arkada(self.claude_yokla)
@@ -3619,12 +3619,8 @@ class Uygulama:
         with self.kilit:
             if self.hal["beyin_hazirlaniyor"]:
                 return
-            ilk = hal == "hazir" and not OPUS_DOSYASI.exists()
-            if ilk:
-                self.opusu_sec()
-            if ilk or hal != self.hal["claude_hal"]:
-                self.degis(claude_hal=hal, claude_kurulu=hal != "kurulu_degil",
-                           **({"beyin": "claude", "durum": "Artık Opus ile cevap veriyorum."} if ilk else {}))
+            if hal != self.hal["claude_hal"]:
+                self.degis(claude_hal=hal, claude_kurulu=hal != "kurulu_degil")
 
     def opusu_sec(self):
         BEYIN_DOSYASI.write_text("claude", encoding="utf-8")

@@ -9,7 +9,7 @@ Masanda duran, seni duyan, Türkçe cevap veren küçük bir robot. Gözleri ESP
 ## Neler yapar
 
 - "Hey Boby" deyince dinler, sesli cevap verir.
-- Yerel modelle (Ollama) çalışır. Bilgisayarında Claude Code kurulu ve girişliyse ilk açılışta Claude'a geçer, menüden geri alabilirsin.
+- Yerel modelle (Ollama) çalışır. İstersen menüden kendi Claude hesabına geçersin.
 - Odanın sıcaklığını ve nemini okur.
 - "Günaydın" deyince ışığı yavaşça açar, havayı ve ders programını söyler. "İyi geceler" deyince ışığı ve sesi kapatır.
 - Bilgisayarda çalan müziğe göre gözleriyle ve lambayla dans eder.
